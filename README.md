@@ -131,7 +131,7 @@ O sistema é organizado nas três camadas exigidas pelo enunciado. A aplicação
 * ***Driver* (*Assembly* ARMv7):** mapeia a ponte *Lightweight HPS-to-FPGA* via `/dev/mem`, valida os parâmetros, monta a palavra de 32 bits da *ISA* com a instrução `bfi` e executa o protocolo de sincronização com a FPGA.
 * **Coprocessador (FPGA):** recebe as instruções em uma *FIFO*, decodifica e atualiza os bancos de registradores, e gera a imagem VGA de forma contínua, independente da execução das instruções.
 
-### 3.2. Pipeline de um comando gráfico
+### 3.2. Fluxo de um comando gráfico
 
 ```text
 gfx_sprite() ─► movspr() ─► enviar_inst() ─► PIO_INSTR/PIO_CTRL ─► FIFO (32) ─► UC ─► banco ─► motor ─► compositor ─► VGA
